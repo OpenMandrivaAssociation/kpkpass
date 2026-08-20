@@ -6,7 +6,7 @@
 %define devname %mklibname KPim6PkPass -d
 
 Name: 		kpkpass
-Version:	26.04.3
+Version:	26.08.0
 %define is_beta %(if test `echo %{version} |cut -d. -f3` -ge 70; then echo -n 1; else echo -n 0; fi)
 %if %{is_beta}
 %define ftpdir unstable
@@ -39,6 +39,7 @@ BuildRequires: qt6-qttools-assistant
 %rename plasma6-kpkpass
 
 BuildSystem:	cmake
+BuildOption:	-DBUILD_PYTHON_BINDINGS:BOOL=OFF
 BuildOption:	-DKDE_INSTALL_USE_QT_SYS_PATHS:BOOL=ON
 
 %description
@@ -71,3 +72,4 @@ Development files (Headers etc.) for %{name}.
 %files -n %{devname}
 %{_includedir}/KPim6/KPkPass
 %{_libdir}/cmake/*
+%{_qtdir}/metatypes/qt6kpim6pkpass_metatypes.json
